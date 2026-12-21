@@ -28,6 +28,8 @@ The SDK does not bundle the CLI or Tool runtimes. Install the runtime needed by 
 
 ## Run your first Tool
 
+When your application calls an installed Tool, the SDK starts the AgentPM CLI as a subprocess using `agentpm run --machine`. The CLI executes the Tool and the SDK returns its JSON result to your application. You do not need to invoke the CLI yourself in your application code.
+
 This example uses a Python Tool and requires a compatible Python 3.11+ interpreter. Create a new workspace and install the SDK and the published Tool:
 
 ```bash
@@ -72,7 +74,7 @@ Expected output:
 { "name": "Ada" }
 ```
 
-This example does not require an AgentPM account or model credentials. The SDK invokes the installed Tool through the CLI and returns its JSON result. A Tool's application error is returned as ordinary JSON; execution failures raise an error.
+This example does not require an AgentPM account or model credentials. A Tool's application error is returned as ordinary JSON; execution failures raise an error.
 
 A Python application can invoke Node Tools as well as Python Tools. To access a Tool's description and input/output schemas along with its callable, use `with_meta=True` when loading it.
 
@@ -129,7 +131,7 @@ See [Use AgentPM with Python](https://agentpackagemanager.com/docs/latest/run/py
 
 ## Host Harness
 
-AgentPM includes a Runner called Harness. Use `HarnessClient` from `agentpm` to operate a supported Agent Package from your application via the CLI's machine interface.
+AgentPM includes a Runner called Harness. Use `HarnessClient` from `agentpm` to run a supported Agent Package from your application via the CLI's machine interface.
 
 Your host can manage Sessions, start or cancel Runs, receive events and Run reports, register host services, and participate in Hooks and approvals. Harness requires a compatible CLI, a supported Agent Package with a Loop, installed dependencies, and the necessary runtime/model configuration.
 
@@ -137,14 +139,14 @@ Start with the [Python SDK-hosted Harness example](https://github.com/agentpm-de
 
 ## Runtime and compatibility
 
-The SDK resolves installed packages locally. Tool invocations follow `application → SDK → agentpm run --machine → Tool`. Harness hosting uses `agentpm harness --machine`. The CLI owns execution, including runtime selection, input validation and managed Tool environments; the SDK does not install, update or repair packages automatically.
+The SDK resolves installed packages locally. The CLI owns Tool execution, runtime selection and managed Tool environments. Harness hosting uses `agentpm harness --machine`.
 
-- SDK 0.1.17+ requires CLI 0.1.43+ for Tool calls. Locks with APDS provenance fields require CLI 0.1.47+. Use a current compatible CLI for Harness.
-- The SDK reads `agent.lock` v2, v3 and v4 without rewriting it. Keep `agent.lock` in source control and local `.agentpm/` install state out of it.
-- Set `AGENTPM` to an absolute CLI executable path if the CLI is not on `PATH`. It is not a shell command.
-- Use `agentpm install` to provision dependencies and `agentpm install --refresh` to repair damaged installed packages. Upgrade the SDK through your language's package manager.
+- Use the latest releases of the AgentPM CLI and SDK together.
+- Keep `agent.lock` in source control and local `.agentpm/` install state out of it.
+- Use `agentpm install` to provision packages and `agentpm install --refresh` to repair damaged installs. SDK calls do not install or repair packages automatically.
+- If the CLI is not on `PATH`, set `AGENTPM` to its absolute executable path.
 
-The first-use example was verified with SDK 0.1.18 and CLI 0.1.48; these are test baseline versions, not universal minimums. See [SDK package discovery](https://agentpackagemanager.com/docs/latest/reference/sdk/discovery) and [runtime troubleshooting](https://agentpackagemanager.com/docs/latest/run/troubleshooting) for details.
+See the [SDK API reference](https://agentpackagemanager.com/docs/latest/reference/sdk/python) for compatibility details, [SDK package discovery](https://agentpackagemanager.com/docs/latest/reference/sdk/discovery) for resolution behavior, and [runtime troubleshooting](https://agentpackagemanager.com/docs/latest/run/troubleshooting) for execution issues.
 
 ## Documentation and examples
 
