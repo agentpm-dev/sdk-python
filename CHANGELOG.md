@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.19 — Unreleased
+
+- Drop Python 3.10 support: 0.1.19 requires Python 3.11 or later. Python 3.10
+  users can continue using 0.1.18. Align formatting, lint and strict type checking
+  with the 3.11 minimum.
+- Refresh the SDK introduction, tested first-use instructions, contribution and
+  security-reporting links. Preserve existing loader and Harness API contracts.
+
 ## 0.1.18 — 2026-11-21
 
 - Expose exact Runner-advertised APDS identities through the existing Harness
