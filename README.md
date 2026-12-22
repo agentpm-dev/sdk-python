@@ -194,6 +194,8 @@ CI runs the shared SDK contract checks and native integration across Linux x64, 
 
 Report reproducible SDK bugs through [GitHub Issues](https://github.com/agentpm-dev/sdk-python/issues). For product feedback, use Feedback in the [website](https://agentpackagemanager.com) footer.
 
+Shared community guidance: [Contributing](https://github.com/agentpm-dev/.github/blob/main/CONTRIBUTING.md) · [Security reporting](https://github.com/agentpm-dev/.github/blob/main/SECURITY.md) · [Support](https://github.com/agentpm-dev/.github/blob/main/SUPPORT.md).
+
 ## License
 
 [MIT](LICENSE).

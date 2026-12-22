@@ -26,7 +26,6 @@ from .types import (
     LoadedSkill,
     LoadedWithMeta,
     LoopMeta,
-    LoopMetadata,
     Manifest,
     MemoryBuildMetadata,
     MemoryContractIndex,
@@ -34,7 +33,6 @@ from .types import (
     MemoryMeta,
     MemoryMetadata,
     ProfileMeta,
-    ProfileMetadata,
     ReservedReferences,
     ResolvedAgentKnowledgeRef,
     ResolvedAgentLoopRef,
@@ -1299,9 +1297,9 @@ def load(
         if isinstance(desc, str):
             meta["description"] = desc
         if "inputs" in m:
-            meta["inputs"] = cast(JsonValue, m["inputs"])
+            meta["inputs"] = m["inputs"]
         if "outputs" in m:
-            meta["outputs"] = cast(JsonValue, m["outputs"])
+            meta["outputs"] = m["outputs"]
         if "environment" in m:
             meta["environment"] = m["environment"]
 
@@ -1346,8 +1344,13 @@ def load_agent(
 
     reserved = _empty_reserved_references()
     root_reserved = cast(dict[str, list[DependencyReference]], root_entry.get("reserved") or {})
-    for key in ("knowledge", "memory", "profiles"):
-        reserved[key] = list(root_reserved.get(key, []))  # type: ignore[literal-required]
+    reserved_keys: tuple[Literal["knowledge", "memory", "profiles"], ...] = (
+        "knowledge",
+        "memory",
+        "profiles",
+    )
+    for key in reserved_keys:
+        reserved[key] = list(root_reserved.get(key, []))
 
     packages = cast(dict[str, dict[str, Any]], lock.get("packages") or {})
     resolved_tools: list[ResolvedAgentToolRef] = []
@@ -1409,11 +1412,7 @@ def load_agent(
                 "name": cast(str, pkg["name"]),
                 "version": cast(str, pkg["version"]),
                 "integrity": cast(str, pkg["integrity"]),
-                "mode": (
-                    cast(Literal["context", "vector"], knowledge_manifest["knowledge"]["mode"])
-                    if knowledge_manifest
-                    else None
-                ),
+                "mode": (knowledge_manifest["knowledge"]["mode"] if knowledge_manifest else None),
                 "root": str(installed[0]) if installed else None,
                 "manifestPath": str(installed[1]) if installed else None,
             }
@@ -1530,9 +1529,7 @@ def _parse_dependency_reference(ref: DependencyReference) -> tuple[str, str | No
 
     if isinstance(ref, dict) and isinstance(ref.get("name"), str):
         version = ref.get("version")
-        return cast(str, ref["name"]), (
-            cast(str | None, version) if isinstance(version, str) else None
-        )
+        return ref["name"], (cast(str | None, version) if isinstance(version, str) else None)
 
     raise ValueError(f"Invalid dependency reference in installed skill manifest: {ref!r}")
 
@@ -1623,7 +1620,7 @@ def load_skill(
         else _resolved_tools_from_skill_manifest(
             skill_spec_name=package_name,
             skill_version=manifest["version"],
-            tool_refs=cast(list[DependencyReference], manifest.get("tools") or []),
+            tool_refs=manifest.get("tools") or [],
             packages=packages,
             tool_dir_override=tool_dir_override,
             lockfile_path=lockfile_path,
@@ -1720,7 +1717,7 @@ def load_memory(
         _read_memory_contract_index(
             root,
             manifest["memory"],
-            cast(int, build["contract_count"]),
+            build["contract_count"],
         )
     )
 
@@ -1728,7 +1725,7 @@ def load_memory(
         "kind": "memory",
         "name": manifest["name"],
         "version": manifest["version"],
-        "description": cast(str | None, manifest.get("description")),
+        "description": manifest.get("description"),
         "root": str(root),
         "manifestPath": str(manifest_path),
         "manifest": manifest,
@@ -1754,11 +1751,11 @@ def load_profile(
         "kind": "profile",
         "name": manifest["name"],
         "version": manifest["version"],
-        "description": cast(str | None, manifest.get("description")),
+        "description": manifest.get("description"),
         "root": str(root),
         "manifestPath": str(manifest_path),
         "manifest": manifest,
-        "profile": cast(ProfileMetadata, manifest["profile"]),
+        "profile": manifest["profile"],
     }
 
 
@@ -1774,11 +1771,11 @@ def load_loop(
         "kind": "loop",
         "name": manifest["name"],
         "version": manifest["version"],
-        "description": cast(str | None, manifest.get("description")),
+        "description": manifest.get("description"),
         "root": str(root),
         "manifestPath": str(manifest_path),
         "manifest": manifest,
-        "loop": cast(LoopMetadata, manifest["loop"]),
+        "loop": manifest["loop"],
     }
 
 

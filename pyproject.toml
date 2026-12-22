@@ -9,12 +9,11 @@ description = "AgentPM™ Python SDK"
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "AgentPM™", email = "dev@agentpm.dev" }]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = ["agentpm", "ai", "tools", "agents"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "License :: OSI Approved :: MIT License",
@@ -63,7 +62,7 @@ include = ["src/agentpm/py.typed"]
 
 # --- Ruff (linter + isort) ---
 [tool.ruff]
-target-version = "py310"
+target-version = "py311"
 line-length = 100
 src = ["src", "tests"]
 
@@ -78,11 +77,11 @@ per-file-ignores = { "tests/*" = ["S101"] }
 # --- Black ---
 [tool.black]
 line-length = 100
-target-version = ["py310"]
+target-version = ["py311"]
 
 # --- Mypy ---
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 mypy_path = "src"
 packages = ["agentpm"]
 strict = true
