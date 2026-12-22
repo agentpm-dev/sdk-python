@@ -1493,7 +1493,7 @@ def _default_approval_capabilities(
 
 def _extract_hook_input(payload: JsonValue) -> JsonValue:
     if isinstance(payload, dict) and "input" in payload:
-        return payload["input"]
+        return cast(JsonValue, payload["input"])
     return payload
 
 
